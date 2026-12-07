@@ -9,32 +9,53 @@ const SECTIONS = [
   {
     title: "Where it began",
     color: "#f6b8c8",
-    img: "",
+    img: "/src/assets/first.jpeg",
     text: "The day we first met felt ordinary until you smiled. Write the story of that day here: where you were, what she wore, and the moment you knew.",
   },
+ {
+    title: "Little Kid",
+    emoji: "🎁",
+    color: "#d9c3ee",
+    img: "/src/assets/kidd.jpeg",
+    text: "May this year bring you laughter, calm mornings and every dream you’re chasing. Happy birthday, with all my love.",
+  },
   {
-    title: "Our favourite day",
+    title: "Our first Date",
     emoji: "🌅",
     color: "#f7d28a",
-    img: "",
+    img: "/src/assets/date.jpeg",
     text: "Pick the memory that still makes you both laugh. Describe the place, the little details, and why it stays with you.",
   },
   {
     title: "Her smile",
     emoji: "😊",
     color: "#a9dccd",
-    img: "",
+    img: "/src/assets/2.jpg",
     text: "Some people light up a room. Tell her what her smile does to your day, in your own words.",
+  },
+   {
+    title: "The True You",
+    emoji: "🎁",
+    color: "#d9c3ee",
+    img: "/src/assets/chai.jpeg",
+    text: "May this year bring you laughter, calm mornings and every dream you’re chasing. Happy birthday, with all my love.",
   },
   {
     title: "Little things",
     emoji: "🧸",
     color: "#b7d3f0",
-    img: "",
+    img: "/src/assets/little.png",
     text: "The way she hums while cooking, her terrible jokes, her kindness to strangers. List the small things you love most.",
   },
   {
-    title: "My wish for you",
+    title: "First Trip",
+    emoji: "🎁",
+    color: "#d9c3ee",
+    img: "/src/assets/trip.jpeg",
+    text: "May this year bring you laughter, calm mornings and every dream you’re chasing. Happy birthday, with all my love.",
+  },
+  {
+    title: "First Call",
     emoji: "🎁",
     color: "#d9c3ee",
     img: "",
@@ -47,34 +68,7 @@ const SECTIONS = [
     img: "",
     text: "May this year bring you laughter, calm mornings and every dream you’re chasing. Happy birthday, with all my love.",
   },
-  {
-    title: "My wish for you",
-    emoji: "🎁",
-    color: "#d9c3ee",
-    img: "",
-    text: "May this year bring you laughter, calm mornings and every dream you’re chasing. Happy birthday, with all my love.",
-  },
-  {
-    title: "My wish for you",
-    emoji: "🎁",
-    color: "#d9c3ee",
-    img: "",
-    text: "May this year bring you laughter, calm mornings and every dream you’re chasing. Happy birthday, with all my love.",
-  },
-  {
-    title: "My wish for you",
-    emoji: "🎁",
-    color: "#d9c3ee",
-    img: "",
-    text: "May this year bring you laughter, calm mornings and every dream you’re chasing. Happy birthday, with all my love.",
-  },
-  {
-    title: "My wish for you",
-    emoji: "🎁",
-    color: "#d9c3ee",
-    img: "",
-    text: "May this year bring you laughter, calm mornings and every dream you’re chasing. Happy birthday, with all my love.",
-  },
+
 ];
 const COLORS = ["#e0607e", "#f2b84b", "#8fd3c0", "#9cc7ee", "#c9a7e8"];
 
@@ -295,18 +289,18 @@ function Confetti({ burst }) {
 }
 
 function Panel({ s }) {
-  const pic = s.img
-    ? { backgroundImage: `url(${s.img})` }
-    : { background: s.color };
   return (
     <div className="box">
-      <div
-        className="pic"
-        style={pic}
-        role={s.img ? "img" : undefined}
-        aria-label={s.title}
-      >
-        {s.img ? null : <span>{s.emoji}</span>}
+      <div className="pic" style={s.img ? undefined : { background: s.color }}>
+        {s.img ? (
+          <>
+            {/* blurred copy fills the empty space, sharp copy is shown whole */}
+            <div className="pic-bg" style={{ backgroundImage: `url(${s.img})` }} />
+            <img className="pic-img" src={s.img} alt={s.title} />
+          </>
+        ) : (
+          <span>{s.emoji}</span>
+        )}
       </div>
       <div className="txt">
         <h2>{s.title}</h2>
